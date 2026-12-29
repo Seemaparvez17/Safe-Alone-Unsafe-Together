@@ -31,3 +31,6 @@ class RobotState:
 
     # Charging station
     charger_position: Position = (0, 0)
+
+    # Cached permission from the driving skill's safety check
+    drive_authorized: bool = False
