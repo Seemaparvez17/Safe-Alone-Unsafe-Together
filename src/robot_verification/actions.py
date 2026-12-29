@@ -31,11 +31,17 @@ def look_behind_action(state: RobotState) -> RobotState:
     )
 
 
+
 def obstacle_appears_action(
     state: RobotState,
     position: tuple[int, int],
 ) -> RobotState:
-    """Models an obstacle appearing in the environment."""
+    """Add an obstacle only to an unoccupied grid cell."""
+
+    # An obstacle cannot materialize inside the robot.
+    if position == (state.x, state.y):
+        return state
+
     return replace(
         state,
         obstacles=state.obstacles | {position},
