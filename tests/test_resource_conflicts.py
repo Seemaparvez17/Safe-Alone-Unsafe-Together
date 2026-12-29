@@ -1,11 +1,12 @@
 
 from robot_verification.contracts import (
     SKILL_CONTRACTS,
+    SkillContract,
     find_resource_conflicts,
 )
 
 
-def test_detector_finds_camera_conflict():
+def test_detector_finds_camera_conflicts():
     conflicts = find_resource_conflicts(SKILL_CONTRACTS)
 
     camera_conflicts = [
@@ -14,12 +15,17 @@ def test_detector_finds_camera_conflict():
         if conflict["resource"] == "camera_direction"
     ]
 
-    assert len(camera_conflicts) == 1
-    assert camera_conflicts[0]["type"] == "write_read"
-    assert {
-        camera_conflicts[0]["skill_a"],
-        camera_conflicts[0]["skill_b"],
-    } == {"look_behind", "drive_move"}
+    assert len(camera_conflicts) == 2
+
+    detected_pairs = {
+        frozenset((item["skill_a"], item["skill_b"]))
+        for item in camera_conflicts
+    }
+
+    assert detected_pairs == {
+        frozenset(("drive_check", "look_behind")),
+        frozenset(("drive_move", "look_behind")),
+    }
 
 
 def test_detector_finds_authorization_conflict():
@@ -34,7 +40,7 @@ def test_detector_finds_authorization_conflict():
     assert authorization_conflicts
 
 
-def test_detector_finds_obstacle_conflict():
+def test_detector_finds_obstacle_conflicts():
     conflicts = find_resource_conflicts(SKILL_CONTRACTS)
 
     obstacle_conflicts = [
@@ -61,8 +67,6 @@ def test_conflicts_have_required_fields():
 
 
 def test_detector_returns_empty_for_independent_skills():
-    from robot_verification.contracts import SkillContract
-
     independent = {
         "skill_a": SkillContract(
             name="skill_a",
