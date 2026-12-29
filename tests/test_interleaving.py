@@ -58,3 +58,18 @@ def test_interaction_causes_collision():
 
     assert (result.x, result.y) == (2, 3)
     assert not is_safe(result)
+
+
+def test_obstacle_cannot_appear_under_robot():
+    state = RobotState(
+        x=2,
+        y=2,
+        heading="N",
+        camera_direction="N",
+    )
+
+    result = obstacle_appears_action(state, (2, 2))
+
+    assert result == state
+    assert is_safe(result)
+
