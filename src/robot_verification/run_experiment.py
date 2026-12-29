@@ -8,7 +8,11 @@ from robot_verification.scheduler import explore_interleavings
 from robot_verification.report import build_report
 from robot_verification.scenario_analysis import run_scenario_analysis
 from robot_verification.visualization import save_scenario_chart
+scenarios = run_scenario_analysis()
+chart_path = Path(output_path).parent / "scenario_comparison.svg"
+save_scenario_chart(scenarios, chart_path)
 
+print(f"Chart saved to: {chart_path}")
 
 def run_experiment(output_path):
     initial_state = RobotState(
