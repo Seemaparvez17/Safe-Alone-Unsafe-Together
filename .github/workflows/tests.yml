@@ -18,10 +18,10 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install dependencies
-        run: |
-          pip install pytest
-          pip install -e .
+      - name: Install pytest
+        run: pip install pytest
 
       - name: Run tests
+        env:
+          PYTHONPATH: src
         run: python -m pytest -q
