@@ -7,7 +7,7 @@ from robot_verification.movement import move_forward
 
 
 def drive_check_action(state: RobotState) -> RobotState:
-    """Checks the camera view and cache the movement decision."""
+    """Checks the current camera view."""
     authorized = not camera_detects_obstacle(state)
 
     return replace(
@@ -17,7 +17,7 @@ def drive_check_action(state: RobotState) -> RobotState:
 
 
 def look_behind_action(state: RobotState) -> RobotState:
-    """Turns the camera behind the robot."""
+    """Rotates camera opposite to robot heading."""
     directions = {
         "N": "S",
         "S": "N",
@@ -31,10 +31,28 @@ def look_behind_action(state: RobotState) -> RobotState:
     )
 
 
+def obstacle_appears_action(
+    state: RobotState,
+    position: tuple[int, int],
+) -> RobotState:
+    """Models an obstacle appearing in the environment."""
+    return replace(
+        state,
+        obstacles=state.obstacles | {position},
+    )
+
+
 def drive_move_action(state: RobotState) -> RobotState:
-    """Moves using the previously cached safety decision."""
+    """Rechecks the current camera before moving."""
     if not state.drive_authorized:
         return replace(state, velocity=0)
+
+    if camera_detects_obstacle(state):
+        return replace(
+            state,
+            velocity=0,
+            drive_authorized=False,
+        )
 
     moved_state = move_forward(state)
 
