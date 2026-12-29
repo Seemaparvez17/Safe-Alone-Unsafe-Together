@@ -1,14 +1,14 @@
 
 import argparse
+import json
 from pathlib import Path
 
 from robot_verification.model import RobotState
 from robot_verification.scheduler import explore_interleavings
-from robot_verification.report import build_report, save_report
+from robot_verification.report import build_report
 
 
 def run_experiment(output_path):
-    # Defines the initial robot configuration.
     initial_state = RobotState(
         x=2,
         y=2,
@@ -16,42 +16,76 @@ def run_experiment(output_path):
         camera_direction="N",
     )
 
-    # Places an obstacle one cell ahead of the robot.
     obstacle_position = (2, 3)
 
-    # Explores all valid action schedules.
-    results = explore_interleavings(
+
+    baseline_results = explore_interleavings(
         initial_state,
         obstacle_position,
+        use_repair=False,
     )
 
-    # Generates and saves the verification report.
-    report = build_report(results)
-    saved_path = save_report(results, output_path)
+  
+    repaired_results = explore_interleavings(
+        initial_state,
+        obstacle_position,
+        use_repair=True,
+    )
 
-    print("\nGROUND ROBOT VERIFICATION RESULTS")
-    print(f"Schedules explored: {report['total_schedules']}")
-    print(f"Safe schedules: {report['safe_schedules']}")
-    print(f"Unsafe schedules: {report['unsafe_schedules']}")
-    print(f"Counterexamples: {len(report['counterexamples'])}")
-    print(f"Report saved to: {saved_path}")
+    baseline = build_report(baseline_results)
+    repaired = build_report(repaired_results)
 
-    return report
+    comparison = {
+        "experiment": "Ground Robot Skill Interleaving",
+        "baseline": baseline,
+        "repaired": repaired,
+        "comparison": {
+            "baseline_unsafe": baseline["unsafe_schedules"],
+            "repaired_unsafe": repaired["unsafe_schedules"],
+            "baseline_safe": baseline["safe_schedules"],
+            "repaired_safe": repaired["safe_schedules"],
+        },
+    }
+
+    output_path = Path(output_path)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+
+    with output_path.open("w", encoding="utf-8") as file:
+        json.dump(comparison, file, indent=2)
+
+    print("\nBASELINE VS REPAIRED")
+    print(
+        "Baseline unsafe:",
+        baseline["unsafe_schedules"],
+    )
+    print(
+        "Repaired unsafe:",
+        repaired["unsafe_schedules"],
+    )
+    print(
+        "Baseline safe:",
+        baseline["safe_schedules"],
+    )
+    print(
+        "Repaired safe:",
+        repaired["safe_schedules"],
+    )
+    print("Report saved:", output_path)
+
+    return comparison
 
 
 def main():
-    parser = argparse.ArgumentParser(
-        description="Run ground robot skill verification."
-    )
+    parser = argparse.ArgumentParser()
 
     parser.add_argument(
         "output",
+        nargs="?",
         default="results/verification.json",
-        help="Path for the JSON verification report.",
     )
 
     args = parser.parse_args()
-    run_experiment(Path(args.output))
+    run_experiment(args.output)
 
 
 if __name__ == "__main__":
