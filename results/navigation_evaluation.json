@@ -1,0 +1,520 @@
+{
+  "experiment": "Ground Robot Navigation Evaluation",
+  "seed": 42,
+  "scenario_count": 5,
+  "start": [
+    2,
+    2
+  ],
+  "goal": [
+    8,
+    8
+  ],
+  "obstacle_count_per_scenario": 12,
+  "models": {
+    "llm": "llama3.1:8b"
+  },
+  "approaches": [
+    "llm_only",
+    "bfs_only",
+    "hybrid"
+  ],
+  "summary": {
+    "llm_only": {
+      "runs": 5,
+      "completed": 0,
+      "failed": 5,
+      "completion_rate_percent": 0.0,
+      "average_decisions": 30.0,
+      "total_rejected_actions": 7,
+      "total_fallbacks": 0
+    },
+    "bfs_only": {
+      "runs": 5,
+      "completed": 5,
+      "failed": 0,
+      "completion_rate_percent": 100.0,
+      "average_decisions": 19.6,
+      "total_rejected_actions": 0,
+      "total_fallbacks": 0
+    },
+    "hybrid": {
+      "runs": 5,
+      "completed": 5,
+      "failed": 0,
+      "completion_rate_percent": 100.0,
+      "average_decisions": 19.6,
+      "total_rejected_actions": 0,
+      "total_fallbacks": 17,
+      "llm_agreements": 81,
+      "llm_agreement_rate_percent": 82.65
+    }
+  },
+  "individual_results": [
+    {
+      "scenario_id": 1,
+      "obstacles": [
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          8
+        ]
+      ],
+      "shortest_path_length": 12,
+      "llm_only": {
+        "completed": false,
+        "final_position": [
+          2,
+          2
+        ],
+        "decisions": 30,
+        "rejected_actions": 1,
+        "fallbacks": 0,
+        "llm_agreements": null,
+        "error": null,
+        "runtime_seconds": 137.38
+      },
+      "bfs_only": {
+        "completed": true,
+        "final_position": [
+          8,
+          8
+        ],
+        "decisions": 18,
+        "rejected_actions": 0,
+        "fallbacks": 0,
+        "llm_agreements": null,
+        "error": null,
+        "runtime_seconds": 0.0
+      },
+      "hybrid": {
+        "completed": true,
+        "final_position": [
+          8,
+          8
+        ],
+        "decisions": 18,
+        "rejected_actions": 0,
+        "fallbacks": 3,
+        "llm_agreements": 15,
+        "error": null,
+        "runtime_seconds": 108.05
+      }
+    },
+    {
+      "scenario_id": 2,
+      "obstacles": [
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          2
+        ]
+      ],
+      "shortest_path_length": 12,
+      "llm_only": {
+        "completed": false,
+        "final_position": [
+          2,
+          2
+        ],
+        "decisions": 30,
+        "rejected_actions": 4,
+        "fallbacks": 0,
+        "llm_agreements": null,
+        "error": null,
+        "runtime_seconds": 149.92
+      },
+      "bfs_only": {
+        "completed": true,
+        "final_position": [
+          8,
+          8
+        ],
+        "decisions": 18,
+        "rejected_actions": 0,
+        "fallbacks": 0,
+        "llm_agreements": null,
+        "error": null,
+        "runtime_seconds": 0.0
+      },
+      "hybrid": {
+        "completed": true,
+        "final_position": [
+          8,
+          8
+        ],
+        "decisions": 18,
+        "rejected_actions": 0,
+        "fallbacks": 3,
+        "llm_agreements": 15,
+        "error": null,
+        "runtime_seconds": 115.17
+      }
+    },
+    {
+      "scenario_id": 3,
+      "obstacles": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          9,
+          6
+        ]
+      ],
+      "shortest_path_length": 14,
+      "llm_only": {
+        "completed": false,
+        "final_position": [
+          2,
+          3
+        ],
+        "decisions": 30,
+        "rejected_actions": 0,
+        "fallbacks": 0,
+        "llm_agreements": null,
+        "error": null,
+        "runtime_seconds": 148.31
+      },
+      "bfs_only": {
+        "completed": true,
+        "final_position": [
+          8,
+          8
+        ],
+        "decisions": 20,
+        "rejected_actions": 0,
+        "fallbacks": 0,
+        "llm_agreements": null,
+        "error": null,
+        "runtime_seconds": 0.0
+      },
+      "hybrid": {
+        "completed": true,
+        "final_position": [
+          8,
+          8
+        ],
+        "decisions": 20,
+        "rejected_actions": 0,
+        "fallbacks": 3,
+        "llm_agreements": 17,
+        "error": null,
+        "runtime_seconds": 88.48
+      }
+    },
+    {
+      "scenario_id": 4,
+      "obstacles": [
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          7
+        ]
+      ],
+      "shortest_path_length": 12,
+      "llm_only": {
+        "completed": false,
+        "final_position": [
+          2,
+          2
+        ],
+        "decisions": 30,
+        "rejected_actions": 0,
+        "fallbacks": 0,
+        "llm_agreements": null,
+        "error": null,
+        "runtime_seconds": 143.95
+      },
+      "bfs_only": {
+        "completed": true,
+        "final_position": [
+          8,
+          8
+        ],
+        "decisions": 22,
+        "rejected_actions": 0,
+        "fallbacks": 0,
+        "llm_agreements": null,
+        "error": null,
+        "runtime_seconds": 0.0
+      },
+      "hybrid": {
+        "completed": true,
+        "final_position": [
+          8,
+          8
+        ],
+        "decisions": 22,
+        "rejected_actions": 0,
+        "fallbacks": 4,
+        "llm_agreements": 18,
+        "error": null,
+        "runtime_seconds": 110.69
+      }
+    },
+    {
+      "scenario_id": 5,
+      "obstacles": [
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          9,
+          7
+        ]
+      ],
+      "shortest_path_length": 12,
+      "llm_only": {
+        "completed": false,
+        "final_position": [
+          2,
+          2
+        ],
+        "decisions": 30,
+        "rejected_actions": 2,
+        "fallbacks": 0,
+        "llm_agreements": null,
+        "error": null,
+        "runtime_seconds": 143.52
+      },
+      "bfs_only": {
+        "completed": true,
+        "final_position": [
+          8,
+          8
+        ],
+        "decisions": 20,
+        "rejected_actions": 0,
+        "fallbacks": 0,
+        "llm_agreements": null,
+        "error": null,
+        "runtime_seconds": 0.0
+      },
+      "hybrid": {
+        "completed": true,
+        "final_position": [
+          8,
+          8
+        ],
+        "decisions": 20,
+        "rejected_actions": 0,
+        "fallbacks": 4,
+        "llm_agreements": 16,
+        "error": null,
+        "runtime_seconds": 105.6
+      }
+    }
+  ]
+}
