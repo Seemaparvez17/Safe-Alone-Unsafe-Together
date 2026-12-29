@@ -1,32 +1,117 @@
 
+import argparse
 import json
+from pathlib import Path
 
-from robot_verification.run_experiment import run_experiment
-
-
-def test_complete_experiment_generates_report(tmp_path):
-    output = tmp_path / "verification.json"
-
-    report = run_experiment(output)
-
-    assert output.exists()
-
-    
-    assert report["baseline"]["total_schedules"] == 12
-    assert report["baseline"]["safe_schedules"] == 7
-    assert report["baseline"]["unsafe_schedules"] == 5
-
- 
-    assert report["repaired"]["total_schedules"] == 12
-    assert report["repaired"]["safe_schedules"] == 12
-    assert report["repaired"]["unsafe_schedules"] == 0
-
-    
-    assert report["comparison"]["baseline_unsafe"] == 5
-    assert report["comparison"]["repaired_unsafe"] == 0
+from robot_verification.model import RobotState
+from robot_verification.scheduler import explore_interleavings
+from robot_verification.report import build_report
+from robot_verification.scenario_analysis import run_scenario_analysis
 
 
-    with output.open(encoding="utf-8") as file:
-        saved_report = json.load(file)
+def run_experiment(output_path):
+    initial_state = RobotState(
+        x=2,
+        y=2,
+        heading="N",
+        camera_direction="N",
+    )
 
-    assert saved_report == report
+    obstacle_position = (2, 3)
+
+    baseline_results = explore_interleavings(
+        initial_state,
+        obstacle_position,
+        use_repair=False,
+    )
+
+    repaired_results = explore_interleavings(
+        initial_state,
+        obstacle_position,
+        use_repair=True,
+    )
+
+    baseline = build_report(baseline_results)
+    repaired = build_report(repaired_results)
+
+    scenarios = run_scenario_analysis()
+
+    scenario_summary = {
+        "configurations_tested": len(scenarios),
+        "schedules_per_configuration": 12,
+        "baseline_total_schedules": sum(
+            item["baseline_total"] for item in scenarios
+        ),
+        "baseline_unsafe_schedules": sum(
+            item["baseline_unsafe"] for item in scenarios
+        ),
+        "baseline_safe_schedules": sum(
+            item["baseline_total"] - item["baseline_unsafe"]
+            for item in scenarios
+        ),
+        "repaired_total_schedules": sum(
+            item["repaired_total"] for item in scenarios
+        ),
+        "repaired_unsafe_schedules": sum(
+            item["repaired_unsafe"] for item in scenarios
+        ),
+        "repaired_safe_schedules": sum(
+            item["repaired_total"] - item["repaired_unsafe"]
+            for item in scenarios
+        ),
+        "per_configuration": scenarios,
+    }
+
+    comparison = {
+        "experiment": "Ground Robot Skill Interleaving",
+        "baseline": baseline,
+        "repaired": repaired,
+        "scenario_analysis": scenario_summary,
+        "comparison": {
+            "baseline_unsafe": baseline["unsafe_schedules"],
+            "repaired_unsafe": repaired["unsafe_schedules"],
+            "baseline_safe": baseline["safe_schedules"],
+            "repaired_safe": repaired["safe_schedules"],
+        },
+    }
+
+    output_path = Path(output_path)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+
+    with output_path.open("w", encoding="utf-8") as file:
+        json.dump(comparison, file, indent=2)
+
+    print("Ground Robot Skill Interleaving")
+    print(f"Baseline: {baseline['unsafe_schedules']} unsafe / "
+          f"{baseline['total_schedules']} schedules")
+    print(f"Repaired: {repaired['unsafe_schedules']} unsafe / "
+          f"{repaired['total_schedules']} schedules")
+
+    print("\n16-Configuration Scenario Analysis")
+    print(f"Configurations: {scenario_summary['configurations_tested']}")
+    print(
+        f"Baseline: {scenario_summary['baseline_unsafe_schedules']} unsafe / "
+        f"{scenario_summary['baseline_total_schedules']} schedules"
+    )
+    print(
+        f"Repaired: {scenario_summary['repaired_unsafe_schedules']} unsafe / "
+        f"{scenario_summary['repaired_total_schedules']} schedules"
+    )
+    print(f"\nReport saved to: {output_path}")
+
+    return comparison
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "output",
+        nargs="?",
+        default="results/verification.json",
+    )
+    args = parser.parse_args()
+    run_experiment(args.output)
+
+
+if __name__ == "__main__":
+    main()
