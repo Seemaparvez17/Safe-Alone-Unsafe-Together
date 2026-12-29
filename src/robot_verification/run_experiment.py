@@ -7,6 +7,7 @@ from robot_verification.model import RobotState
 from robot_verification.scheduler import explore_interleavings
 from robot_verification.report import build_report
 from robot_verification.scenario_analysis import run_scenario_analysis
+from robot_verification.visualization import save_scenario_chart
 
 
 def run_experiment(output_path):
