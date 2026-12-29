@@ -66,3 +66,37 @@ def drive_move_action(state: RobotState) -> RobotState:
         moved_state,
         drive_authorized=False,
     )
+
+
+def guarded_drive_move_action(state: RobotState) -> RobotState:
+    """
+    Revalidate camera alignment and obstacle clearance
+    immediately before movement.
+    """
+
+    if not state.drive_authorized:
+        return replace(state, velocity=0)
+
+    #Camera must face the direction of travel.
+    if state.camera_direction != state.heading:
+        return replace(
+            state,
+            velocity=0,
+            drive_authorized=False,
+        )
+
+    #Checks the current environment again.
+    if camera_detects_obstacle(state):
+        return replace(
+            state,
+            velocity=0,
+            drive_authorized=False,
+        )
+
+    moved_state = move_forward(state)
+
+    return replace(
+        moved_state,
+        drive_authorized=False,
+    )
+
