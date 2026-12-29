@@ -1,0 +1,766 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Safe Alone, Unsafe Together | Robot Simulator</title>
+
+<style>
+:root {
+    --bg: #10151d;
+    --panel: #19222e;
+    --border: #303c4b;
+    --text: #e8edf4;
+    --muted: #91a0b2;
+    --blue: #53a9f5;
+    --green: #49c99a;
+    --red: #f16c72;
+    --yellow: #e8b95c;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, Arial, sans-serif;
+}
+
+header {
+    padding: 24px 5%;
+    border-bottom: 1px solid var(--border);
+    background: #141c26;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 24px;
+    letter-spacing: -0.5px;
+}
+
+header p {
+    color: var(--muted);
+    margin: 8px 0 0;
+    font-size: 14px;
+}
+
+main {
+    max-width: 1250px;
+    margin: auto;
+    padding: 25px 20px;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr);
+    gap: 20px;
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+}
+
+.panel h2 {
+    font-size: 16px;
+    margin: 0 0 15px;
+}
+
+.simulation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #111923;
+    border-radius: 8px;
+    padding: 10px;
+}
+
+canvas {
+    width: 100%;
+    max-width: 590px;
+    height: auto;
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 16px;
+}
+
+button, select {
+    background: #273648;
+    border: 1px solid #405269;
+    color: var(--text);
+    border-radius: 7px;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+button:hover {
+    background: #344961;
+}
+
+button.primary {
+    background: #2368a5;
+    border-color: #398bd1;
+}
+
+button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+select {
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+.status {
+    padding: 12px;
+    border-radius: 8px;
+    background: #202c39;
+    margin-bottom: 16px;
+    font-size: 14px;
+}
+
+.status.safe { border-left: 4px solid var(--green); }
+.status.unsafe { border-left: 4px solid var(--red); }
+.status.waiting { border-left: 4px solid var(--yellow); }
+
+.status strong {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.metric-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 17px;
+}
+
+.metric {
+    background: #202c39;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+.metric span {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 7px;
+}
+
+.metric strong {
+    font-size: 20px;
+}
+
+.action-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.action-list li {
+    padding: 11px;
+    margin-bottom: 7px;
+    border-radius: 7px;
+    background: #202c39;
+    color: var(--muted);
+    font-size: 13px;
+    border: 1px solid transparent;
+}
+
+.action-list li.active {
+    color: white;
+    border-color: var(--blue);
+    background: #233b52;
+}
+
+.action-list li.completed {
+    color: var(--green);
+}
+
+.trace {
+    margin-top: 20px;
+}
+
+.trace-log {
+    max-height: 230px;
+    overflow-y: auto;
+    font-family: monospace;
+    font-size: 12px;
+    line-height: 1.7;
+    color: #b9c7d6;
+    background: #111923;
+    border-radius: 8px;
+    padding: 12px;
+}
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 13px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+.explanation {
+    margin-top: 20px;
+    color: var(--muted);
+    line-height: 1.6;
+    font-size: 13px;
+}
+
+@media(max-width: 800px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Safe Alone, Unsafe Together</h1>
+    <p>Interactive ground-robot skill interleaving simulator</p>
+</header>
+
+<main>
+
+<div class="dashboard">
+
+<section class="panel">
+    <h2>Robot environment</h2>
+
+    <label for="mode" style="font-size:13px;color:#91a0b2">
+        Verification mode
+    </label>
+
+    <select id="mode">
+        <option value="baseline">Baseline — unguarded movement</option>
+        <option value="repaired">Repaired — guarded movement</option>
+    </select>
+
+    <div class="simulation">
+        <canvas id="world" width="600" height="600"></canvas>
+    </div>
+
+    <div class="legend">
+        <span><i class="dot" style="background:#53a9f5"></i>Camera direction</span>
+        <span><i class="dot" style="background:#e8edf4"></i>Robot heading</span>
+        <span><i class="dot" style="background:#f16c72"></i>Obstacle</span>
+        <span><i class="dot" style="background:#49c99a"></i>Robot</span>
+    </div>
+
+    <div class="controls">
+        <button class="primary" id="play">▶ Play</button>
+        <button id="step">Step →</button>
+        <button id="reset">↺ Reset</button>
+    </div>
+
+    <div class="explanation">
+        Execute the same four actions in both modes. Watch how changing
+        the camera direction affects the robot's movement decision.
+    </div>
+</section>
+
+<section class="panel">
+
+    <h2>Execution monitor</h2>
+
+    <div id="status" class="status waiting">
+        <strong>Ready</strong>
+        Select a mode and press Play or Step.
+    </div>
+
+    <div class="metric-grid">
+        <div class="metric">
+            <span>Robot position</span>
+            <strong id="position">(2, 2)</strong>
+        </div>
+
+        <div class="metric">
+            <span>Camera direction</span>
+            <strong id="camera">N</strong>
+        </div>
+
+        <div class="metric">
+            <span>Robot heading</span>
+            <strong id="heading">N</strong>
+        </div>
+
+        <div class="metric">
+            <span>Drive authorized</span>
+            <strong id="authorization">NO</strong>
+        </div>
+    </div>
+
+    <h2>Skill execution sequence</h2>
+
+    <ol class="action-list" id="actions">
+        <li>1. Drive check</li>
+        <li>2. Look behind</li>
+        <li>3. Obstacle appears</li>
+        <li>4. Drive move</li>
+    </ol>
+
+    <div class="trace">
+        <h2>Execution trace</h2>
+        <div class="trace-log" id="trace">
+            Simulation initialized.
+        </div>
+    </div>
+
+</section>
+</div>
+
+</main>
+
+<script>
+const canvas = document.getElementById("world");
+const ctx = canvas.getContext("2d");
+
+const directions = {
+    N: [0, -1],
+    E: [1, 0],
+    S: [0, 1],
+    W: [-1, 0]
+};
+
+const opposite = {
+    N: "S",
+    S: "N",
+    E: "W",
+    W: "E"
+};
+
+const actionNames = [
+    "Drive check",
+    "Look behind",
+    "Obstacle appears",
+    "Drive move"
+];
+
+let state;
+let stepIndex = 0;
+let timer = null;
+let mode = "baseline";
+
+function reset() {
+    stopPlayback();
+
+    state = {
+        x: 2,
+        y: 2,
+        heading: "N",
+        camera: "N",
+        velocity: 0,
+        obstacle: null,
+        authorized: false,
+        collision: false,
+        blocked: false
+    };
+
+    stepIndex = 0;
+
+    document.getElementById("trace").innerHTML =
+        "Simulation initialized.<br>" +
+        "Robot starts at (2, 2), heading North.";
+
+    update();
+    draw();
+}
+
+function stopPlayback() {
+    if (timer !== null) {
+        clearInterval(timer);
+        timer = null;
+    }
+
+    document.getElementById("play").textContent = "▶ Play";
+}
+
+function addTrace(message) {
+    const log = document.getElementById("trace");
+    log.innerHTML += "<br>" + message;
+    log.scrollTop = log.scrollHeight;
+}
+
+function executeStep() {
+    if (stepIndex >= actionNames.length) {
+        stopPlayback();
+        return;
+    }
+
+    const action = stepIndex;
+    let message = "";
+
+    if (action === 0) {
+        // Drive check
+        const [dx, dy] = directions[state.camera];
+
+        const nextX = state.x + dx;
+        const nextY = state.y + dy;
+
+        const obstacleDetected =
+            state.obstacle !== null &&
+            state.obstacle.x === nextX &&
+            state.obstacle.y === nextY;
+
+        state.authorized = !obstacleDetected;
+
+        message = state.authorized
+            ? "Drive check: path appears clear. Movement authorized."
+            : "Drive check: obstacle detected. Movement denied.";
+    }
+
+    if (action === 1) {
+        // Look behind
+        state.camera = opposite[state.heading];
+
+        message =
+            "Look behind: camera rotated to " +
+            state.camera + ".";
+    }
+
+    if (action === 2) {
+        // Obstacle appears ahead of robot
+        const [dx, dy] = directions[state.heading];
+
+        state.obstacle = {
+            x: state.x + dx,
+            y: state.y + dy
+        };
+
+        message =
+            "Environment: obstacle appeared at (" +
+            state.obstacle.x + ", " +
+            state.obstacle.y + ").";
+    }
+
+    if (action === 3) {
+        // Drive move
+        if (mode === "repaired") {
+
+            // Guarded movement:
+            // camera must face the travel direction.
+            if (state.camera !== state.heading) {
+                state.velocity = 0;
+                state.authorized = false;
+                state.blocked = true;
+
+                message =
+                    "GUARD ACTIVATED: camera is misaligned. " +
+                    "Robot stopped.";
+            } else {
+                const [dx, dy] = directions[state.heading];
+
+                const nextX = state.x + dx;
+                const nextY = state.y + dy;
+
+                const obstacleAhead =
+                    state.obstacle !== null &&
+                    state.obstacle.x === nextX &&
+                    state.obstacle.y === nextY;
+
+                if (obstacleAhead) {
+                    state.velocity = 0;
+                    state.authorized = false;
+                    state.blocked = true;
+
+                    message =
+                        "GUARD ACTIVATED: obstacle detected. " +
+                        "Robot stopped.";
+                } else if (state.authorized) {
+                    state.x = nextX;
+                    state.y = nextY;
+                    state.velocity = 1;
+                    state.authorized = false;
+
+                    message = "Robot moved forward safely.";
+                } else {
+                    state.velocity = 0;
+                    message = "Movement denied: no authorization.";
+                }
+            }
+
+        } else {
+
+            // Baseline movement:
+            // only checks the direction the camera currently faces.
+            const [dx, dy] = directions[state.camera];
+
+            const nextCameraX = state.x + dx;
+            const nextCameraY = state.y + dy;
+
+            const obstacleDetected =
+                state.obstacle !== null &&
+                state.obstacle.x === nextCameraX &&
+                state.obstacle.y === nextCameraY;
+
+            if (state.authorized && !obstacleDetected) {
+
+                const [moveX, moveY] = directions[state.heading];
+
+                state.x += moveX;
+                state.y += moveY;
+                state.velocity = 1;
+                state.authorized = false;
+
+                if (
+                    state.obstacle !== null &&
+                    state.x === state.obstacle.x &&
+                    state.y === state.obstacle.y
+                ) {
+                    state.collision = true;
+
+                    message =
+                        "COLLISION: robot entered the obstacle cell.";
+                } else {
+                    message = "Robot moved forward.";
+                }
+
+            } else {
+                state.velocity = 0;
+                state.authorized = false;
+                message = "Movement denied.";
+            }
+        }
+    }
+
+    addTrace("[" + (action + 1) + "] " + message);
+
+    stepIndex++;
+
+    update();
+    draw();
+
+    if (stepIndex >= actionNames.length) {
+        stopPlayback();
+    }
+}
+
+function update() {
+    document.getElementById("position").textContent =
+        `(${state.x}, ${state.y})`;
+
+    document.getElementById("camera").textContent =
+        state.camera;
+
+    document.getElementById("heading").textContent =
+        state.heading;
+
+    document.getElementById("authorization").textContent =
+        state.authorized ? "YES" : "NO";
+
+    const list = document.getElementById("actions");
+
+    list.innerHTML = actionNames.map((name, index) => {
+        let css = "";
+
+        if (index < stepIndex) css = "completed";
+        if (index === stepIndex) css = "active";
+
+        return `<li class="${css}">${index + 1}. ${name}</li>`;
+    }).join("");
+
+    const status = document.getElementById("status");
+
+    if (state.collision) {
+        status.className = "status unsafe";
+        status.innerHTML =
+            "<strong>UNSAFE — COLLISION</strong>" +
+            "The robot entered an occupied obstacle cell.";
+
+    } else if (state.blocked) {
+        status.className = "status safe";
+        status.innerHTML =
+            "<strong>SAFE — MOVEMENT BLOCKED</strong>" +
+            "The guard prevented the unsafe movement.";
+
+    } else if (stepIndex === 4) {
+        status.className = "status safe";
+        status.innerHTML =
+            "<strong>Execution complete</strong>" +
+            "No collision occurred in this execution.";
+
+    } else {
+        status.className = "status waiting";
+        status.innerHTML =
+            "<strong>Execution in progress</strong>" +
+            "Current mode: " + mode + ".";
+    }
+
+    document.getElementById("step").disabled =
+        stepIndex >= 4;
+}
+
+function draw() {
+    const cell = 48;
+    const offset = 60;
+    const gridSize = 10;
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Grid background
+    ctx.fillStyle = "#111923";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // Grid lines
+    ctx.strokeStyle = "#283647";
+    ctx.lineWidth = 1;
+
+    for (let i = 0; i <= gridSize; i++) {
+        const p = offset + i * cell;
+
+        ctx.beginPath();
+        ctx.moveTo(offset, p);
+        ctx.lineTo(offset + gridSize * cell, p);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(p, offset);
+        ctx.lineTo(p, offset + gridSize * cell);
+        ctx.stroke();
+    }
+
+    // Axis labels
+    ctx.fillStyle = "#8192a5";
+    ctx.font = "11px Arial";
+
+    for (let i = 0; i < gridSize; i++) {
+        ctx.fillText(i, offset + i * cell + 18, offset - 12);
+        ctx.fillText(i, offset - 23, offset + i * cell + 27);
+    }
+
+    // Obstacle
+    if (state.obstacle) {
+        const ox = offset + state.obstacle.x * cell;
+        const oy = offset + (9 - state.obstacle.y) * cell;
+
+        ctx.fillStyle = "#f16c72";
+        ctx.fillRect(ox + 5, oy + 5, cell - 10, cell - 10);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "22px Arial";
+        ctx.textAlign = "center";
+        ctx.fillText("X", ox + cell / 2, oy + 32);
+    }
+
+    // Robot position
+    const rx = offset + state.x * cell + cell / 2;
+    const ry = offset + (9 - state.y) * cell + cell / 2;
+
+    // Camera direction
+    const [cdx, cdy] = directions[state.camera];
+
+    ctx.strokeStyle = "#53a9f5";
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(rx, ry);
+    ctx.lineTo(rx + cdx * 48, ry - cdy * 48);
+    ctx.stroke();
+
+    // Robot heading
+    const [hdx, hdy] = directions[state.heading];
+
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(rx, ry);
+    ctx.lineTo(rx + hdx * 26, ry - hdy * 26);
+    ctx.stroke();
+
+    // Robot body
+    ctx.beginPath();
+    ctx.arc(rx, ry, 15, 0, Math.PI * 2);
+    ctx.fillStyle = state.collision ? "#f16c72" : "#49c99a";
+    ctx.fill();
+
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Robot label
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "11px Arial";
+    ctx.textAlign = "center";
+    ctx.fillText("ROBOT", rx, ry + 32);
+
+    // Collision marker
+    if (state.collision) {
+        ctx.strokeStyle = "#ff5964";
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.arc(rx, ry, 23, 0, Math.PI * 2);
+        ctx.stroke();
+    }
+
+    // Status label
+    ctx.textAlign = "left";
+    ctx.fillStyle = state.collision ? "#f16c72" : "#91a0b2";
+    ctx.font = "13px Arial";
+
+    const label = state.collision
+        ? "COLLISION DETECTED"
+        : state.blocked
+        ? "MOVEMENT BLOCKED"
+        : "GROUND ROBOT SIMULATION";
+
+    ctx.fillText(label, offset, 565);
+}
+
+function play() {
+    if (timer !== null) {
+        stopPlayback();
+        return;
+    }
+
+    if (stepIndex >= 4) {
+        reset();
+    }
+
+    document.getElementById("play").textContent = "Ⅱ Pause";
+
+    timer = setInterval(() => {
+        executeStep();
+    }, 1200);
+}
+
+document.getElementById("play").addEventListener("click", play);
+
+document.getElementById("step").addEventListener("click", () => {
+    stopPlayback();
+    executeStep();
+});
+
+document.getElementById("reset").addEventListener("click", reset);
+
+document.getElementById("mode").addEventListener("change", event => {
+    mode = event.target.value;
+    reset();
+});
+
+reset();
+</script>
+
+</body>
+</html>
