@@ -29,10 +29,10 @@ jobs:
       - name: Run ground robot experiment
         run: |
           PYTHONPATH=src python -m robot_verification.run_experiment results/verification.json
-
-      - name: Upload verification report
+      - name: Upload verification results and chart
         uses: actions/upload-artifact@v4
         with:
-          name: ground-robot-verification-report
-          path: results/verification.json
-
+          name: ground-robot-verification-results
+          path: |
+            results/verification.json
+            results/scenario_comparison.svg
