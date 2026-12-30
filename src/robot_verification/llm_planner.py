@@ -1,5 +1,8 @@
+
 import json
+import os
 import urllib.request
+import urllib.error
 from dataclasses import dataclass
 from typing import Any
 
@@ -23,13 +26,17 @@ class OllamaPlanner:
 
     def __init__(
         self,
-        model: str = "llama3.1:8b",
-        host: str = "http://localhost:11434",
-        timeout: int = 120,
+        model: str = "openai/gpt-oss-20b",
+        host: str = "https://api.groq.com/openai/v1",
+        timeout: int = 60,
     ):
         self.model = model
         self.host = host.rstrip("/")
         self.timeout = timeout
+        self.api_key = os.environ.get("GROQ_API_KEY")
+
+        if not self.api_key:
+            raise RuntimeError("GROQ_API_KEY environment variable is missing.")
 
     def propose_action(
         self,
@@ -71,7 +78,7 @@ STOP
 Rules:
 - Never claim an obstacle is absent unless the state supports it.
 - Consider the robot's heading and camera direction.
-- Do not assume that a proposed action is automatically safe.
+- Do not assume a proposed action is automatically safe.
 - Choose one action only.
 - Return valid JSON with exactly these fields:
   action
@@ -86,15 +93,24 @@ Example:
 
         payload = {
             "model": self.model,
-            "prompt": prompt,
-            "stream": False,
-            "format": "json",
+            "messages": [
+                {
+                    "role": "user",
+                    "content": prompt,
+                }
+            ],
+            "temperature": 0.2,
+            "max_completion_tokens": 512,
+            "response_format": {"type": "json_object"},
         }
 
         request = urllib.request.Request(
-            f"{self.host}/api/generate",
+            f"{self.host}/chat/completions",
             data=json.dumps(payload).encode("utf-8"),
-            headers={"Content-Type": "application/json"},
+            headers={
+                "Content-Type": "application/json",
+                "Authorization": f"Bearer {self.api_key}",
+            },
             method="POST",
         )
 
@@ -106,16 +122,25 @@ Example:
                 result: dict[str, Any] = json.loads(
                     response.read().decode("utf-8")
                 )
+
+        except urllib.error.HTTPError as exc:
+            error_body = exc.read().decode("utf-8", errors="replace")
+            raise RuntimeError(
+                f"Groq API error {exc.code}: {error_body}"
+            ) from exc
+
         except Exception as exc:
             raise RuntimeError(
-                f"Could not communicate with Ollama: {exc}"
+                f"Could not communicate with Groq API: {exc}"
             ) from exc
 
         try:
-            proposal_data = json.loads(result["response"])
-        except (KeyError, TypeError, json.JSONDecodeError) as exc:
+            content = result["choices"][0]["message"]["content"]
+            proposal_data = json.loads(content)
+
+        except (KeyError, IndexError, TypeError, json.JSONDecodeError) as exc:
             raise ValueError(
-                "Ollama returned an invalid action response."
+                "Groq returned an invalid action response."
             ) from exc
 
         action = proposal_data.get("action", "")
