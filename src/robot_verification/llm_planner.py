@@ -83,12 +83,6 @@ Rules:
 - Return valid JSON with exactly these fields:
   action
   reason
-
-Example:
-{{
-  "action": "INSPECT",
-  "reason": "The camera should be aligned with the direction of travel."
-}}
 """
 
         payload = {
@@ -108,10 +102,9 @@ Example:
             f"{self.host}/chat/completions",
             data=json.dumps(payload).encode("utf-8"),
             headers={
-            "Content-Type": "application/json",
-            "Authorization": f"Bearer {self.api_key}",
-            "User-Agent": "curl/8.0.1",
-},,
+                "Content-Type": "application/json",
+                "Authorization": f"Bearer {self.api_key}",
+                "User-Agent": "curl/8.0.1",
             },
             method="POST",
         )
@@ -126,21 +119,28 @@ Example:
                 )
 
         except urllib.error.HTTPError as exc:
-            error_body = exc.read().decode("utf-8", errors="replace")
+            error_body = exc.read().decode(
+                "utf-8", errors="replace"
+            )
             raise RuntimeError(
                 f"Groq API error {exc.code}: {error_body}"
             ) from exc
 
         except Exception as exc:
             raise RuntimeError(
-                f"Could not communicate with Groq API: {exc}"
+                f"Could not communicate with Groq: {exc}"
             ) from exc
 
         try:
             content = result["choices"][0]["message"]["content"]
             proposal_data = json.loads(content)
 
-        except (KeyError, IndexError, TypeError, json.JSONDecodeError) as exc:
+        except (
+            KeyError,
+            IndexError,
+            TypeError,
+            json.JSONDecodeError,
+        ) as exc:
             raise ValueError(
                 "Groq returned an invalid action response."
             ) from exc
