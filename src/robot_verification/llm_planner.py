@@ -108,8 +108,10 @@ Example:
             f"{self.host}/chat/completions",
             data=json.dumps(payload).encode("utf-8"),
             headers={
-                "Content-Type": "application/json",
-                "Authorization": f"Bearer {self.api_key}",
+            "Content-Type": "application/json",
+            "Authorization": f"Bearer {self.api_key}",
+            "User-Agent": "curl/8.0.1",
+},,
             },
             method="POST",
         )
