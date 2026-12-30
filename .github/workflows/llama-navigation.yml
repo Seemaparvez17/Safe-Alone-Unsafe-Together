@@ -1,0 +1,76 @@
+
+name: Llama Navigation Evaluation
+
+on:
+  workflow_dispatch:
+    inputs:
+      scenarios:
+        description: "Number of scenarios"
+        required: true
+        default: "25"
+        type: string
+      seed:
+        description: "Random seed"
+        required: true
+        default: "42"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Ollama
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+
+      - name: Start Ollama
+        run: |
+          ollama serve > /tmp/ollama.log 2>&1 &
+          for attempt in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:11434/api/tags >/dev/null; then
+              echo "Ollama is ready."
+              exit 0
+            fi
+            sleep 2
+          done
+          cat /tmp/ollama.log
+          exit 1
+
+      - name: Download Llama 3.1 8B
+        run: ollama pull llama3.1:8b
+
+      - name: Verify model
+        run: ollama list
+
+      - name: Run navigation evaluation
+        env:
+          PYTHONPATH: src
+        run: |
+          python experiments/evaluate_navigation.py \
+            --scenarios "${{ inputs.scenarios }}" \
+            --seed "${{ inputs.seed }}" \
+            --output results/navigation_evaluation_${{ inputs.scenarios }}_scenarios.json
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: llama-navigation-results-${{ inputs.scenarios }}-scenarios
+          path: results/navigation_evaluation_${{ inputs.scenarios }}_scenarios.json
+          if-no-files-found: warn
+          retention-days: 30
+
+
