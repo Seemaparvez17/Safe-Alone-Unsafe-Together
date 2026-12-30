@@ -244,7 +244,7 @@ def main():
         seed=args.seed,
     )
 
-    planner = OllamaPlanner(model="llama3.1:8b")
+    planner = OllamaPlanner(model="openai/gpt-oss-20b")
 
     results = []
 
@@ -315,7 +315,7 @@ def main():
         "goal": GOAL,
         "obstacle_count_per_scenario": OBSTACLE_COUNT,
         "models": {
-            "llm": "llama3.1:8b",
+            "llm": "openai/gpt-oss-20b",
         },
         "approaches": [
             "llm_only",
