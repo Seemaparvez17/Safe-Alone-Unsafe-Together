@@ -1,5 +1,5 @@
 
-name: Llama Navigation Evaluation
+name: Groq API Navigation Evaluation
 
 on:
   workflow_dispatch:
@@ -21,7 +21,7 @@ permissions:
 jobs:
   evaluate:
     runs-on: ubuntu-latest
-    timeout-minutes: 360
+    timeout-minutes: 30
 
     steps:
       - name: Check out repository
@@ -32,32 +32,20 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install Ollama
+      - name: Verify API key
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         run: |
-          curl -fsSL https://ollama.com/install.sh | sh
-
-      - name: Start Ollama
-        run: |
-          ollama serve > /tmp/ollama.log 2>&1 &
-          for attempt in $(seq 1 60); do
-            if curl -fsS http://127.0.0.1:11434/api/tags >/dev/null; then
-              echo "Ollama is ready."
-              exit 0
-            fi
-            sleep 2
-          done
-          cat /tmp/ollama.log
-          exit 1
-
-      - name: Download Llama 3.1 8B
-        run: ollama pull llama3.1:8b
-
-      - name: Verify model
-        run: ollama list
+          if [ -z "$GROQ_API_KEY" ]; then
+            echo "GROQ_API_KEY secret is missing."
+            exit 1
+          fi
+          echo "Groq API key is configured."
 
       - name: Run navigation evaluation
         env:
           PYTHONPATH: src
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         run: |
           python experiments/evaluate_navigation.py \
             --scenarios "${{ inputs.scenarios }}" \
@@ -68,9 +56,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: llama-navigation-results-${{ inputs.scenarios }}-scenarios
+          name: groq-navigation-results-${{ inputs.scenarios }}-scenarios
           path: results/navigation_evaluation_${{ inputs.scenarios }}_scenarios.json
           if-no-files-found: warn
           retention-days: 30
-
-
