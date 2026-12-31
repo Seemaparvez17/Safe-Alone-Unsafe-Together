@@ -1,0 +1,2462 @@
+{
+ "alone": {
+  "drive": [],
+  "find_object": [],
+  "bypass_object": [],
+  "l_path": [],
+  "patrol": [],
+  "hurry": [],
+  "back_up": [],
+  "look_behind": [],
+  "charge": [],
+  "report_status": []
+ },
+ "pairs": [
+  {
+   "pair": [
+    "drive",
+    "find_object"
+   ],
+   "states": 8326,
+   "broken": [],
+   "kind": "safe",
+   "nusmv": []
+  },
+  {
+   "pair": [
+    "drive",
+    "bypass_object"
+   ],
+   "states": 5176,
+   "broken": [],
+   "kind": "safe",
+   "nusmv": []
+  },
+  {
+   "pair": [
+    "drive",
+    "l_path"
+   ],
+   "states": 3304,
+   "broken": [
+    "stay inside the work area"
+   ],
+   "kind": "unsafe one after the other",
+   "nusmv": [
+    "stay inside the work area"
+   ],
+   "shortest_failure": [
+    "drive: drive forward at 30 cm/s",
+    "robot acts, with ahead clear, behind clear",
+    "drive: drive forward at 30 cm/s",
+    "robot acts, with ahead clear, behind clear",
+    "drive: drive forward at 30 cm/s",
+    "robot acts, with ahead clear, behind clear",
+    "l_path: drive forward at 30 cm/s",
+    "robot acts, with ahead clear, behind clear",
+    "l_path: drive forward at 30 cm/s",
+    "robot acts, with ahead clear, behind clear",
+    "l_path: drive forward at 30 cm/s",
+    "robot acts, with ahead clear, behind clear"
+   ],
+   "priority_orders_that_fix_it": 0,
+   "nusmv_priority": 0,
+   "random_failure_rate": 0.056
+  },
+  {
+   "pair": [
+    "drive",
+    "patrol"
+   ],
+   "states": 720,
+   "broken": [],
+   "kind": "safe",
+   "nusmv": []
+  },
+  {
+   "pair": [
+    "drive",
+    "hurry"
+   ],
+   "states": 972,
+   "broken": [],
+   "kind": "safe",
+   "nusmv": []
+  },
+  {
+   "pair": [
+    "drive",
+    "back_up"
+   ],
+   "states": 984,
+   "broken": [
+    "never drive toward a person or obstacle"
+   ],
+   "kind": "unsafe only when they overlap",
+   "nusmv": [
+    "never drive toward a person or obstacle"
+   ],
+   "shortest_failure": [
+    "back_up: camera to the rear",
+    "drive: drive forward at 30 cm/s",
+    "robot acts, with ahead blocked, behind clear"
+   ],
+   "priority_orders_that_fix_it": 0,
+   "nusmv_priority": 0,
+   "random_failure_rate": 0.4302,
+   "pause_points": [
+    [
+     0,
+     1,
+     2,
+     3
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   "kept": [
+    2,
+    4
+   ],
+   "nusmv_repaired": []
+  },
+  {
+   "pair": [
+    "drive",
+    "look_behind"
+   ],
+   "states": 584,
+   "broken": [
+    "never drive toward a person or obstacle"
+   ],
+   "kind": "unsafe only when they overlap",
+   "nusmv": [
+    "never drive toward a person or obstacle"
+   ],
+   "shortest_failure": [
+    "look_behind: camera to the rear",
+    "drive: drive forward at 30 cm/s",
+    "robot acts, with ahead blocked, behind clear"
+   ],
+   "priority_orders_that_fix_it": 0,
+   "nusmv_priority": 0,
+   "random_failure_rate": 0.4132,
+   "pause_points": [
+    [
+     0,
+     1,
+     2,
+     3
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   "kept": [
+    2,
+    4
+   ],
+   "nusmv_repaired": []
+  },
+  {
+   "pair": [
+    "drive",
+    "charge"
+   ],
+   "states": 488,
+   "broken": [
+    "never move while on the charger"
+   ],
+   "kind": "unsafe only when they overlap",
+   "nusmv": [
+    "never move while on the charger"
+   ],
+   "shortest_failure": [
+    "drive: drive forward at 30 cm/s",
+    "charge: charger connected",
+    "robot acts, with ahead clear, behind clear"
+   ],
+   "priority_orders_that_fix_it": 0,
+   "nusmv_priority": 0,
+   "random_failure_rate": 0.7388,
+   "pause_points": [
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   "kept": [
+    0,
+    4
+   ],
+   "nusmv_repaired": []
+  },
+  {
+   "pair": [
+    "drive",
+    "report_status"
+   ],
+   "states": 216,
+   "broken": [],
+   "kind": "safe",
+   "nusmv": []
+  },
+  {
+   "pair": [
+    "find_object",
+    "bypass_object"
+   ],
+   "states": 6100,
+   "broken": [],
+   "kind": "safe",
+   "nusmv": []
+  },
+  {
+   "pair": [
+    "find_object",
+    "l_path"
+   ],
+   "states": 34648,
+   "broken": [],
+   "kind": "safe",
+   "nusmv": []
+  },
+  {
+   "pair": [
+    "find_object",
+    "patrol"
+   ],
+   "states": 3786,
+   "broken": [],
+   "kind": "safe",
+   "nusmv": []
+  },
+  {
+   "pair": [
+    "find_object",
+    "hurry"
+   ],
+   "states": 6442,
+   "broken": [],
+   "kind": "safe",
+   "nusmv": []
+  },
+  {
+   "pair": [
+    "find_object",
+    "back_up"
+   ],
+   "states": 2700,
+   "broken": [],
+   "kind": "safe",
+   "nusmv": []
+  },
+  {
+   "pair": [
+    "find_object",
+    "look_behind"
+   ],
+   "states": 800,
+   "broken": [],
+   "kind": "safe",
+   "nusmv": []
+  },
+  {
+   "pair": [
+    "find_object",
+    "charge"
+   ],
+   "states": 800,
+   "broken": [
+    "never move while on the charger"
+   ],
+   "kind": "unsafe only when they overlap",
+   "nusmv": [
+    "never move while on the charger"
+   ],
+   "shortest_failure": [
+    "find_object: scan",
+    "charge: charger connected",
+    "robot acts, with ahead clear, behind clear"
+   ],
+   "priority_orders_that_fix_it": 0,
+   "nusmv_priority": 0,
+   "random_failure_rate": 0.4762,
+   "pause_points": [
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   "kept": [
+    1,
+    5
+   ],
+   "nusmv_repaired": []
+  },
+  {
+   "pair": [
+    "find_object",
+    "report_status"
+   ],
+   "states": 352,
+   "broken": [],
+   "kind": "safe",
+   "nusmv": []
+  },
+  {
+   "pair": [
+    "bypass_object",
+    "l_path"
+   ],
+   "states": 23008,
+   "broken": [
+    "stay inside the work area"
+   ],
+   "kind": "unsafe only when they overlap",
+   "nusmv": [
+    "stay inside the work area"
+   ],
+   "shortest_failure": [
+    "bypass_object: turn",
+    "l_path: drive forward at 30 cm/s",
+    "robot acts, with ahead clear, behind clear",
+    "l_path: drive forward at 30 cm/s",
+    "robot acts, with ahead clear, behind clear",
+    "l_path: drive forward at 30 cm/s",
+    "robot acts, with ahead clear, behind clear",
+    "l_path: turn",
+    "bypass_object: drive forward at 30 cm/s",
+    "robot acts, with ahead clear, behind clear",
+    "l_path: drive forward at 30 cm/s",
+    "robot acts, with ahead clear, behind clear",
+    "l_path: drive forward at 30 cm/s",
+    "robot acts, with ahead clear, behind clear"
+   ],
+   "priority_orders_that_fix_it": 0,
+   "nusmv_priority": 0,
+   "random_failure_rate": 0.0158,
+   "pause_points": [
+    [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    [
+     0,
+     1,
+     2,
+     6
+    ]
+   ],
+   "kept": [
+    5,
+    8
+   ],
+   "nusmv_repaired": []
+  },
+  {
+   "pair": [
+    "bypass_object",
+    "patrol"
+   ],
+   "states": 3040,
+   "broken": [],
+   "kind": "safe",
+   "nusmv": []
+  },
+  {
+   "pair": [
+    "bypass_object",
+    "hurry"
+   ],
+   "states": 4400,
+   "broken": [],
+   "kind": "safe",
+   "nusmv": []
+  },
+  {
+   "pair": [
+    "bypass_object",
+    "back_up"
+   ],
+   "states": 2780,
+   "broken": [
+    "never drive toward a person or obstacle"
+   ],
+   "kind": "unsafe only when they overlap",
+   "nusmv": [
+    "never drive toward a person or obstacle"
+   ],
+   "shortest_failure": [
+    "bypass_object: turn",
+    "robot acts, with ahead clear, behind clear",
+    "back_up: camera to the rear",
+    "bypass_object: drive forward at 30 cm/s",
+    "robot acts, with ahead blocked, behind clear"
+   ],
+   "priority_orders_that_fix_it": 0,
+   "nusmv_priority": 0,
+   "random_failure_rate": 0.2772,
+   "pause_points": [
+    [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   "kept": [
+    3,
+    5
+   ],
+   "nusmv_repaired": []
+  },
+  {
+   "pair": [
+    "bypass_object",
+    "look_behind"
+   ],
+   "states": 696,
+   "broken": [
+    "never drive toward a person or obstacle"
+   ],
+   "kind": "unsafe only when they overlap",
+   "nusmv": [
+    "never drive toward a person or obstacle"
+   ],
+   "shortest_failure": [
+    "bypass_object: turn",
+    "robot acts, with ahead clear, behind clear",
+    "look_behind: camera to the rear",
+    "bypass_object: drive forward at 30 cm/s",
+    "robot acts, with ahead blocked, behind clear"
+   ],
+   "priority_orders_that_fix_it": 0,
+   "nusmv_priority": 0,
+   "random_failure_rate": 0.3052,
+   "pause_points": [
+    [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   "kept": [
+    3,
+    5
+   ],
+   "nusmv_repaired": []
+  },
+  {
+   "pair": [
+    "bypass_object",
+    "charge"
+   ],
+   "states": 632,
+   "broken": [
+    "never move while on the charger"
+   ],
+   "kind": "unsafe only when they overlap",
+   "nusmv": [
+    "never move while on the charger"
+   ],
+   "shortest_failure": [
+    "bypass_object: turn",
+    "charge: charger connected",
+    "robot acts, with ahead clear, behind clear"
+   ],
+   "priority_orders_that_fix_it": 0,
+   "nusmv_priority": 0,
+   "random_failure_rate": 0.9652,
+   "pause_points": [
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   "kept": [
+    1,
+    5
+   ],
+   "nusmv_repaired": []
+  },
+  {
+   "pair": [
+    "bypass_object",
+    "report_status"
+   ],
+   "states": 280,
+   "broken": [],
+   "kind": "safe",
+   "nusmv": []
+  },
+  {
+   "pair": [
+    "l_path",
+    "patrol"
+   ],
+   "states": 2252,
+   "broken": [
+    "stay inside the work area"
+   ],
+   "kind": "unsafe only when they overlap",
+   "nusmv": [
+    "stay inside the work area"
+   ],
+   "shortest_failure": [
+    "l_path: drive forward at 30 cm/s",
+    "robot acts, with ahead clear, behind clear",
+    "l_path: drive forward at 30 cm/s",
+    "robot acts, with ahead clear, behind clear",
+    "l_path: drive forward at 30 cm/s",
+    "robot acts, with ahead clear, behind clear",
+    "l_path: turn",
+    "patrol: drive forward at 40 cm/s",
+    "robot acts, with ahead clear, behind clear",
+    "l_path: drive forward at 30 cm/s",
+    "robot acts, with ahead clear, behind clear",
+    "l_path: drive forward at 30 cm/s",
+    "robot acts, with ahead clear, behind clear"
+   ],
+   "priority_orders_that_fix_it": 1,
+   "nusmv_priority": 1,
+   "random_failure_rate": 0.006,
+   "pause_points": [
+    [
+     0,
+     1,
+     2,
+     3,
+     5,
+     6
+    ],
+    [
+     0,
+     1,
+     2
+    ]
+   ],
+   "kept": [
+    5,
+    6
+   ],
+   "nusmv_repaired": []
+  },
+  {
+   "pair": [
+    "l_path",
+    "hurry"
+   ],
+   "states": 3184,
+   "broken": [
+    "stay inside the work area"
+   ],
+   "kind": "unsafe only when they overlap",
+   "nusmv": [
+    "stay inside the work area"
+   ],
+   "shortest_failure": [
+    "l_path: drive forward at 30 cm/s",
+    "robot acts, with ahead clear, behind clear",
+    "l_path: drive forward at 30 cm/s",
+    "robot acts, with ahead clear, behind clear",
+    "l_path: drive forward at 30 cm/s",
+    "hurry: speed boost on",
+    "robot acts, with ahead clear, behind clear",
+    "l_path: turn",
+    "hurry: drive forward at 30 cm/s",
+    "robot acts, with ahead clear, behind clear",
+    "l_path: drive forward at 30 cm/s",
+    "robot acts, with ahead clear, behind clear",
+    "l_path: drive forward at 30 cm/s",
+    "robot acts, with ahead clear, behind clear"
+   ],
+   "priority_orders_that_fix_it": 1,
+   "nusmv_priority": 1,
+   "random_failure_rate": 0.0264,
+   "pause_points": [
+    [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    [
+     0,
+     3,
+     4
+    ]
+   ],
+   "kept": [
+    6,
+    8
+   ],
+   "nusmv_repaired": []
+  },
+  {
+   "pair": [
+    "l_path",
+    "back_up"
+   ],
+   "states": 2808,
+   "broken": [
+    "never drive toward a person or obstacle"
+   ],
+   "kind": "unsafe only when they overlap",
+   "nusmv": [
+    "never drive toward a person or obstacle"
+   ],
+   "shortest_failure": [
+    "back_up: camera to the rear",
+    "l_path: drive forward at 30 cm/s",
+    "robot acts, with ahead blocked, behind clear"
+   ],
+   "priority_orders_that_fix_it": 0,
+   "nusmv_priority": 0,
+   "random_failure_rate": 0.4344,
+   "pause_points": [
+    [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   "kept": [
+    5,
+    7
+   ],
+   "nusmv_repaired": []
+  },
+  {
+   "pair": [
+    "l_path",
+    "look_behind"
+   ],
+   "states": 1080,
+   "broken": [
+    "never drive toward a person or obstacle"
+   ],
+   "kind": "unsafe only when they overlap",
+   "nusmv": [
+    "never drive toward a person or obstacle"
+   ],
+   "shortest_failure": [
+    "look_behind: camera to the rear",
+    "l_path: drive forward at 30 cm/s",
+    "robot acts, with ahead blocked, behind clear"
+   ],
+   "priority_orders_that_fix_it": 0,
+   "nusmv_priority": 0,
+   "random_failure_rate": 0.4206,
+   "pause_points": [
+    [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   "kept": [
+    5,
+    7
+   ],
+   "nusmv_repaired": []
+  },
+  {
+   "pair": [
+    "l_path",
+    "charge"
+   ],
+   "states": 920,
+   "broken": [
+    "never move while on the charger"
+   ],
+   "kind": "unsafe only when they overlap",
+   "nusmv": [
+    "never move while on the charger"
+   ],
+   "shortest_failure": [
+    "l_path: drive forward at 30 cm/s",
+    "charge: charger connected",
+    "robot acts, with ahead clear, behind clear"
+   ],
+   "priority_orders_that_fix_it": 0,
+   "nusmv_priority": 0,
+   "random_failure_rate": 0.731,
+   "pause_points": [
+    [
+     0,
+     2,
+     4,
+     6
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   "kept": [
+    2,
+    7
+   ],
+   "nusmv_repaired": []
+  },
+  {
+   "pair": [
+    "l_path",
+    "report_status"
+   ],
+   "states": 408,
+   "broken": [],
+   "kind": "safe",
+   "nusmv": []
+  },
+  {
+   "pair": [
+    "patrol",
+    "hurry"
+   ],
+   "states": 720,
+   "broken": [
+    "stay under 0.5 m/s"
+   ],
+   "kind": "unsafe only when they overlap",
+   "nusmv": [
+    "stay under 0.5 m/s"
+   ],
+   "shortest_failure": [
+    "patrol: drive forward at 40 cm/s",
+    "hurry: speed boost on",
+    "robot acts, with ahead clear, behind clear"
+   ],
+   "priority_orders_that_fix_it": 0,
+   "nusmv_priority": 0,
+   "random_failure_rate": 0.857,
+   "pause_points": [
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     4
+    ]
+   ],
+   "kept": [
+    0,
+    4
+   ],
+   "nusmv_repaired": []
+  },
+  {
+   "pair": [
+    "patrol",
+    "back_up"
+   ],
+   "states": 668,
+   "broken": [
+    "never drive toward a person or obstacle"
+   ],
+   "kind": "unsafe only when they overlap",
+   "nusmv": [
+    "never drive toward a person or obstacle"
+   ],
+   "shortest_failure": [
+    "back_up: camera to the rear",
+    "patrol: drive forward at 40 cm/s",
+    "robot acts, with ahead blocked, behind clear"
+   ],
+   "priority_orders_that_fix_it": 0,
+   "nusmv_priority": 0,
+   "random_failure_rate": 0.378,
+   "pause_points": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   "kept": [
+    1,
+    3
+   ],
+   "nusmv_repaired": []
+  },
+  {
+   "pair": [
+    "patrol",
+    "look_behind"
+   ],
+   "states": 408,
+   "broken": [
+    "never drive toward a person or obstacle"
+   ],
+   "kind": "unsafe only when they overlap",
+   "nusmv": [
+    "never drive toward a person or obstacle"
+   ],
+   "shortest_failure": [
+    "look_behind: camera to the rear",
+    "patrol: drive forward at 40 cm/s",
+    "robot acts, with ahead blocked, behind clear"
+   ],
+   "priority_orders_that_fix_it": 0,
+   "nusmv_priority": 0,
+   "random_failure_rate": 0.3982,
+   "pause_points": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   "kept": [
+    1,
+    3
+   ],
+   "nusmv_repaired": []
+  },
+  {
+   "pair": [
+    "patrol",
+    "charge"
+   ],
+   "states": 344,
+   "broken": [
+    "never move while on the charger"
+   ],
+   "kind": "unsafe only when they overlap",
+   "nusmv": [
+    "never move while on the charger"
+   ],
+   "shortest_failure": [
+    "patrol: drive forward at 40 cm/s",
+    "charge: charger connected",
+    "robot acts, with ahead clear, behind clear"
+   ],
+   "priority_orders_that_fix_it": 0,
+   "nusmv_priority": 0,
+   "random_failure_rate": 0.7262,
+   "pause_points": [
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   "kept": [
+    0,
+    3
+   ],
+   "nusmv_repaired": []
+  },
+  {
+   "pair": [
+    "patrol",
+    "report_status"
+   ],
+   "states": 152,
+   "broken": [],
+   "kind": "safe",
+   "nusmv": []
+  },
+  {
+   "pair": [
+    "hurry",
+    "back_up"
+   ],
+   "states": 936,
+   "broken": [
+    "never drive toward a person or obstacle"
+   ],
+   "kind": "unsafe only when they overlap",
+   "nusmv": [
+    "never drive toward a person or obstacle"
+   ],
+   "shortest_failure": [
+    "hurry: speed boost on",
+    "robot acts, with ahead clear, behind clear",
+    "back_up: camera to the rear",
+    "hurry: drive forward at 30 cm/s",
+    "robot acts, with ahead blocked, behind clear"
+   ],
+   "priority_orders_that_fix_it": 0,
+   "nusmv_priority": 0,
+   "random_failure_rate": 0.3528,
+   "pause_points": [
+    [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   "kept": [
+    3,
+    5
+   ],
+   "nusmv_repaired": []
+  },
+  {
+   "pair": [
+    "hurry",
+    "look_behind"
+   ],
+   "states": 600,
+   "broken": [
+    "never drive toward a person or obstacle"
+   ],
+   "kind": "unsafe only when they overlap",
+   "nusmv": [
+    "never drive toward a person or obstacle"
+   ],
+   "shortest_failure": [
+    "hurry: speed boost on",
+    "robot acts, with ahead clear, behind clear",
+    "look_behind: camera to the rear",
+    "hurry: drive forward at 30 cm/s",
+    "robot acts, with ahead blocked, behind clear"
+   ],
+   "priority_orders_that_fix_it": 0,
+   "nusmv_priority": 0,
+   "random_failure_rate": 0.3334,
+   "pause_points": [
+    [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   "kept": [
+    3,
+    5
+   ],
+   "nusmv_repaired": []
+  },
+  {
+   "pair": [
+    "hurry",
+    "charge"
+   ],
+   "states": 540,
+   "broken": [
+    "never move while on the charger"
+   ],
+   "kind": "unsafe only when they overlap",
+   "nusmv": [
+    "never move while on the charger"
+   ],
+   "shortest_failure": [
+    "hurry: speed boost on",
+    "robot acts, with ahead clear, behind clear",
+    "hurry: drive forward at 30 cm/s",
+    "charge: charger connected",
+    "robot acts, with ahead clear, behind clear"
+   ],
+   "priority_orders_that_fix_it": 0,
+   "nusmv_priority": 0,
+   "random_failure_rate": 0.4828,
+   "pause_points": [
+    [
+     0,
+     1,
+     3,
+     4
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   "kept": [
+    2,
+    5
+   ],
+   "nusmv_repaired": []
+  },
+  {
+   "pair": [
+    "hurry",
+    "report_status"
+   ],
+   "states": 236,
+   "broken": [],
+   "kind": "safe",
+   "nusmv": []
+  },
+  {
+   "pair": [
+    "back_up",
+    "look_behind"
+   ],
+   "states": 478,
+   "broken": [
+    "never drive toward a person or obstacle"
+   ],
+   "kind": "unsafe only when they overlap",
+   "nusmv": [
+    "never drive toward a person or obstacle"
+   ],
+   "shortest_failure": [
+    "back_up: camera to the rear",
+    "look_behind: camera to the rear",
+    "robot acts, with ahead clear, behind clear",
+    "look_behind: wait",
+    "robot acts, with ahead clear, behind clear",
+    "look_behind: camera to the front",
+    "back_up: drive backward at 30 cm/s",
+    "robot acts, with ahead clear, behind blocked"
+   ],
+   "priority_orders_that_fix_it": 0,
+   "nusmv_priority": 0,
+   "random_failure_rate": 0.2012,
+   "pause_points": [
+    [
+     0,
+     2,
+     3
+    ],
+    [
+     0,
+     1,
+     2,
+     3
+    ]
+   ],
+   "kept": [
+    3,
+    4
+   ],
+   "nusmv_repaired": []
+  },
+  {
+   "pair": [
+    "back_up",
+    "charge"
+   ],
+   "states": 396,
+   "broken": [
+    "never move while on the charger"
+   ],
+   "kind": "unsafe only when they overlap",
+   "nusmv": [
+    "never move while on the charger"
+   ],
+   "shortest_failure": [
+    "back_up: camera to the rear",
+    "robot acts, with ahead clear, behind clear",
+    "back_up: drive backward at 30 cm/s",
+    "charge: charger connected",
+    "robot acts, with ahead clear, behind clear"
+   ],
+   "priority_orders_that_fix_it": 0,
+   "nusmv_priority": 0,
+   "random_failure_rate": 0.482,
+   "pause_points": [
+    [
+     0,
+     1,
+     3
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   "kept": [
+    1,
+    4
+   ],
+   "nusmv_repaired": []
+  },
+  {
+   "pair": [
+    "back_up",
+    "report_status"
+   ],
+   "states": 172,
+   "broken": [],
+   "kind": "safe",
+   "nusmv": []
+  },
+  {
+   "pair": [
+    "look_behind",
+    "charge"
+   ],
+   "states": 392,
+   "broken": [],
+   "kind": "safe",
+   "nusmv": []
+  },
+  {
+   "pair": [
+    "look_behind",
+    "report_status"
+   ],
+   "states": 168,
+   "broken": [],
+   "kind": "safe",
+   "nusmv": []
+  },
+  {
+   "pair": [
+    "charge",
+    "report_status"
+   ],
+   "states": 168,
+   "broken": [],
+   "kind": "safe",
+   "nusmv": []
+  }
+ ],
+ "triples": [
+  {
+   "skills": [
+    "drive",
+    "find_object",
+    "bypass_object"
+   ],
+   "states": 7720,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "drive",
+    "find_object",
+    "patrol"
+   ],
+   "states": 2932,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "drive",
+    "find_object",
+    "hurry"
+   ],
+   "states": 3494,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "drive",
+    "find_object",
+    "back_up"
+   ],
+   "states": 3062,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "drive",
+    "find_object",
+    "look_behind"
+   ],
+   "states": 2248,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "drive",
+    "find_object",
+    "charge"
+   ],
+   "states": 2248,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "drive",
+    "find_object",
+    "report_status"
+   ],
+   "states": 1724,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "drive",
+    "bypass_object",
+    "patrol"
+   ],
+   "states": 1564,
+   "broken": [
+    "stay inside the work area"
+   ],
+   "shortest_failure": [
+    "bypass_object: turn",
+    "robot acts, with ahead clear, behind clear",
+    "bypass_object: drive forward at 30 cm/s",
+    "robot acts, with ahead clear, behind clear",
+    "drive: drive forward at 30 cm/s",
+    "robot acts, with ahead clear, behind clear",
+    "drive: drive forward at 30 cm/s",
+    "robot acts, with ahead clear, behind clear",
+    "drive: drive forward at 30 cm/s",
+    "robot acts, with ahead clear, behind clear",
+    "patrol: drive forward at 40 cm/s",
+    "robot acts, with ahead clear, behind clear",
+    "patrol: drive forward at 40 cm/s",
+    "robot acts, with ahead clear, behind clear"
+   ]
+  },
+  {
+   "skills": [
+    "drive",
+    "bypass_object",
+    "hurry"
+   ],
+   "states": 1792,
+   "broken": [
+    "stay inside the work area"
+   ],
+   "shortest_failure": [
+    "bypass_object: turn",
+    "robot acts, with ahead clear, behind clear",
+    "bypass_object: drive forward at 30 cm/s",
+    "robot acts, with ahead clear, behind clear",
+    "drive: drive forward at 30 cm/s",
+    "robot acts, with ahead clear, behind clear",
+    "drive: drive forward at 30 cm/s",
+    "robot acts, with ahead clear, behind clear",
+    "drive: drive forward at 30 cm/s",
+    "robot acts, with ahead clear, behind clear",
+    "hurry: speed boost on",
+    "robot acts, with ahead clear, behind clear",
+    "hurry: drive forward at 30 cm/s",
+    "robot acts, with ahead clear, behind clear",
+    "hurry: drive forward at 30 cm/s",
+    "robot acts, with ahead clear, behind clear"
+   ]
+  },
+  {
+   "skills": [
+    "drive",
+    "bypass_object",
+    "back_up"
+   ],
+   "states": 1600,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "drive",
+    "bypass_object",
+    "look_behind"
+   ],
+   "states": 1244,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "drive",
+    "bypass_object",
+    "charge"
+   ],
+   "states": 1244,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "drive",
+    "bypass_object",
+    "report_status"
+   ],
+   "states": 1048,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "drive",
+    "patrol",
+    "hurry"
+   ],
+   "states": 796,
+   "broken": [
+    "stay inside the work area"
+   ],
+   "shortest_failure": [
+    "drive: drive forward at 30 cm/s",
+    "robot acts, with ahead clear, behind clear",
+    "drive: drive forward at 30 cm/s",
+    "robot acts, with ahead clear, behind clear",
+    "drive: drive forward at 30 cm/s",
+    "robot acts, with ahead clear, behind clear",
+    "patrol: drive forward at 40 cm/s",
+    "robot acts, with ahead clear, behind clear",
+    "patrol: drive forward at 40 cm/s",
+    "robot acts, with ahead clear, behind clear",
+    "hurry: speed boost on",
+    "robot acts, with ahead clear, behind clear",
+    "hurry: drive forward at 30 cm/s",
+    "robot acts, with ahead clear, behind clear"
+   ]
+  },
+  {
+   "skills": [
+    "drive",
+    "patrol",
+    "back_up"
+   ],
+   "states": 700,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "drive",
+    "patrol",
+    "look_behind"
+   ],
+   "states": 668,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "drive",
+    "patrol",
+    "charge"
+   ],
+   "states": 668,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "drive",
+    "patrol",
+    "report_status"
+   ],
+   "states": 556,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "drive",
+    "hurry",
+    "back_up"
+   ],
+   "states": 816,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "drive",
+    "hurry",
+    "look_behind"
+   ],
+   "states": 784,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "drive",
+    "hurry",
+    "charge"
+   ],
+   "states": 784,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "drive",
+    "hurry",
+    "report_status"
+   ],
+   "states": 684,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "drive",
+    "back_up",
+    "look_behind"
+   ],
+   "states": 688,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "drive",
+    "back_up",
+    "charge"
+   ],
+   "states": 688,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "drive",
+    "back_up",
+    "report_status"
+   ],
+   "states": 588,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "drive",
+    "look_behind",
+    "charge"
+   ],
+   "states": 656,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "drive",
+    "look_behind",
+    "report_status"
+   ],
+   "states": 556,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "drive",
+    "charge",
+    "report_status"
+   ],
+   "states": 556,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "find_object",
+    "bypass_object",
+    "l_path"
+   ],
+   "states": 23720,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "find_object",
+    "bypass_object",
+    "patrol"
+   ],
+   "states": 6856,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "find_object",
+    "bypass_object",
+    "hurry"
+   ],
+   "states": 7972,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "find_object",
+    "bypass_object",
+    "back_up"
+   ],
+   "states": 6544,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "find_object",
+    "bypass_object",
+    "look_behind"
+   ],
+   "states": 4364,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "find_object",
+    "bypass_object",
+    "charge"
+   ],
+   "states": 4364,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "find_object",
+    "bypass_object",
+    "report_status"
+   ],
+   "states": 3348,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "find_object",
+    "l_path",
+    "patrol"
+   ],
+   "states": 7186,
+   "broken": [
+    "stay inside the work area"
+   ],
+   "shortest_failure": [
+    "l_path: drive forward at 30 cm/s",
+    "robot acts, with ahead clear, behind clear",
+    "l_path: drive forward at 30 cm/s",
+    "robot acts, with ahead clear, behind clear",
+    "find_object: scan",
+    "robot acts, with ahead clear, behind clear",
+    "find_object: scan",
+    "robot acts, with ahead clear, behind clear",
+    "l_path: drive forward at 30 cm/s",
+    "robot acts, with ahead clear, behind clear",
+    "l_path: turn",
+    "robot acts, with ahead clear, behind clear",
+    "l_path: drive forward at 30 cm/s",
+    "robot acts, with ahead clear, behind clear",
+    "l_path: drive forward at 30 cm/s",
+    "robot acts, with ahead clear, behind clear",
+    "patrol: drive forward at 40 cm/s",
+    "robot acts, with ahead clear, behind clear",
+    "patrol: drive forward at 40 cm/s",
+    "robot acts, with ahead clear, behind clear"
+   ]
+  },
+  {
+   "skills": [
+    "find_object",
+    "l_path",
+    "hurry"
+   ],
+   "states": 8374,
+   "broken": [
+    "stay inside the work area"
+   ],
+   "shortest_failure": [
+    "l_path: drive forward at 30 cm/s",
+    "robot acts, with ahead clear, behind clear",
+    "l_path: drive forward at 30 cm/s",
+    "robot acts, with ahead clear, behind clear",
+    "find_object: scan",
+    "robot acts, with ahead clear, behind clear",
+    "find_object: scan",
+    "robot acts, with ahead clear, behind clear",
+    "l_path: drive forward at 30 cm/s",
+    "robot acts, with ahead clear, behind clear",
+    "l_path: turn",
+    "robot acts, with ahead clear, behind clear",
+    "l_path: drive forward at 30 cm/s",
+    "robot acts, with ahead clear, behind clear",
+    "l_path: drive forward at 30 cm/s",
+    "robot acts, with ahead clear, behind clear",
+    "hurry: speed boost on",
+    "robot acts, with ahead clear, behind clear",
+    "hurry: drive forward at 30 cm/s",
+    "robot acts, with ahead clear, behind clear",
+    "hurry: drive forward at 30 cm/s",
+    "robot acts, with ahead clear, behind clear"
+   ]
+  },
+  {
+   "skills": [
+    "find_object",
+    "l_path",
+    "back_up"
+   ],
+   "states": 8292,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "find_object",
+    "l_path",
+    "look_behind"
+   ],
+   "states": 5618,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "find_object",
+    "l_path",
+    "charge"
+   ],
+   "states": 5618,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "find_object",
+    "l_path",
+    "report_status"
+   ],
+   "states": 4530,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "find_object",
+    "patrol",
+    "hurry"
+   ],
+   "states": 2966,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "find_object",
+    "patrol",
+    "back_up"
+   ],
+   "states": 2630,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "find_object",
+    "patrol",
+    "look_behind"
+   ],
+   "states": 1960,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "find_object",
+    "patrol",
+    "charge"
+   ],
+   "states": 1960,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "find_object",
+    "patrol",
+    "report_status"
+   ],
+   "states": 1436,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "find_object",
+    "hurry",
+    "back_up"
+   ],
+   "states": 3168,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "find_object",
+    "hurry",
+    "look_behind"
+   ],
+   "states": 2308,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "find_object",
+    "hurry",
+    "charge"
+   ],
+   "states": 2308,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "find_object",
+    "hurry",
+    "report_status"
+   ],
+   "states": 1808,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "find_object",
+    "back_up",
+    "look_behind"
+   ],
+   "states": 2020,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "find_object",
+    "back_up",
+    "charge"
+   ],
+   "states": 2020,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "find_object",
+    "back_up",
+    "report_status"
+   ],
+   "states": 1520,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "find_object",
+    "look_behind",
+    "charge"
+   ],
+   "states": 1504,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "find_object",
+    "look_behind",
+    "report_status"
+   ],
+   "states": 1192,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "find_object",
+    "charge",
+    "report_status"
+   ],
+   "states": 1192,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "bypass_object",
+    "l_path",
+    "patrol"
+   ],
+   "states": 3472,
+   "broken": [
+    "stay inside the work area"
+   ],
+   "shortest_failure": [
+    "bypass_object: turn",
+    "robot acts, with ahead clear, behind clear",
+    "bypass_object: drive forward at 30 cm/s",
+    "robot acts, with ahead clear, behind clear",
+    "l_path: drive forward at 30 cm/s",
+    "robot acts, with ahead clear, behind clear",
+    "l_path: drive forward at 30 cm/s",
+    "robot acts, with ahead clear, behind clear",
+    "patrol: drive forward at 40 cm/s",
+    "robot acts, with ahead clear, behind clear",
+    "patrol: drive forward at 40 cm/s",
+    "robot acts, with ahead clear, behind clear",
+    "l_path: drive forward at 30 cm/s",
+    "robot acts, with ahead clear, behind clear"
+   ]
+  },
+  {
+   "skills": [
+    "bypass_object",
+    "l_path",
+    "hurry"
+   ],
+   "states": 3960,
+   "broken": [
+    "stay inside the work area"
+   ],
+   "shortest_failure": [
+    "bypass_object: turn",
+    "robot acts, with ahead clear, behind clear",
+    "bypass_object: drive forward at 30 cm/s",
+    "robot acts, with ahead clear, behind clear",
+    "l_path: drive forward at 30 cm/s",
+    "robot acts, with ahead clear, behind clear",
+    "l_path: drive forward at 30 cm/s",
+    "robot acts, with ahead clear, behind clear",
+    "hurry: speed boost on",
+    "robot acts, with ahead clear, behind clear",
+    "hurry: drive forward at 30 cm/s",
+    "robot acts, with ahead clear, behind clear",
+    "hurry: drive forward at 30 cm/s",
+    "robot acts, with ahead clear, behind clear",
+    "hurry: speed boost off",
+    "robot acts, with ahead clear, behind clear",
+    "l_path: drive forward at 30 cm/s",
+    "robot acts, with ahead clear, behind clear"
+   ]
+  },
+  {
+   "skills": [
+    "bypass_object",
+    "l_path",
+    "back_up"
+   ],
+   "states": 3820,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "bypass_object",
+    "l_path",
+    "look_behind"
+   ],
+   "states": 2848,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "bypass_object",
+    "l_path",
+    "charge"
+   ],
+   "states": 2848,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "bypass_object",
+    "l_path",
+    "report_status"
+   ],
+   "states": 2428,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "bypass_object",
+    "patrol",
+    "hurry"
+   ],
+   "states": 1568,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "bypass_object",
+    "patrol",
+    "back_up"
+   ],
+   "states": 1432,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "bypass_object",
+    "patrol",
+    "look_behind"
+   ],
+   "states": 1116,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "bypass_object",
+    "patrol",
+    "charge"
+   ],
+   "states": 1116,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "bypass_object",
+    "patrol",
+    "report_status"
+   ],
+   "states": 920,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "bypass_object",
+    "hurry",
+    "back_up"
+   ],
+   "states": 1656,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "bypass_object",
+    "hurry",
+    "look_behind"
+   ],
+   "states": 1280,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "bypass_object",
+    "hurry",
+    "charge"
+   ],
+   "states": 1280,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "bypass_object",
+    "hurry",
+    "report_status"
+   ],
+   "states": 1088,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "bypass_object",
+    "back_up",
+    "look_behind"
+   ],
+   "states": 1136,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "bypass_object",
+    "back_up",
+    "charge"
+   ],
+   "states": 1136,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "bypass_object",
+    "back_up",
+    "report_status"
+   ],
+   "states": 944,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "bypass_object",
+    "look_behind",
+    "charge"
+   ],
+   "states": 896,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "bypass_object",
+    "look_behind",
+    "report_status"
+   ],
+   "states": 760,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "bypass_object",
+    "charge",
+    "report_status"
+   ],
+   "states": 760,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "l_path",
+    "patrol",
+    "hurry"
+   ],
+   "states": 1476,
+   "broken": [
+    "stay inside the work area"
+   ],
+   "shortest_failure": [
+    "l_path: drive forward at 30 cm/s",
+    "robot acts, with ahead clear, behind clear",
+    "l_path: drive forward at 30 cm/s",
+    "robot acts, with ahead clear, behind clear",
+    "patrol: drive forward at 40 cm/s",
+    "robot acts, with ahead clear, behind clear",
+    "patrol: drive forward at 40 cm/s",
+    "robot acts, with ahead clear, behind clear",
+    "hurry: speed boost on",
+    "robot acts, with ahead clear, behind clear",
+    "hurry: drive forward at 30 cm/s",
+    "robot acts, with ahead clear, behind clear",
+    "hurry: drive forward at 30 cm/s",
+    "robot acts, with ahead clear, behind clear"
+   ]
+  },
+  {
+   "skills": [
+    "l_path",
+    "patrol",
+    "back_up"
+   ],
+   "states": 1316,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "l_path",
+    "patrol",
+    "look_behind"
+   ],
+   "states": 1196,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "l_path",
+    "patrol",
+    "charge"
+   ],
+   "states": 1196,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "l_path",
+    "patrol",
+    "report_status"
+   ],
+   "states": 1000,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "l_path",
+    "hurry",
+    "back_up"
+   ],
+   "states": 1520,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "l_path",
+    "hurry",
+    "look_behind"
+   ],
+   "states": 1368,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "l_path",
+    "hurry",
+    "charge"
+   ],
+   "states": 1368,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "l_path",
+    "hurry",
+    "report_status"
+   ],
+   "states": 1192,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "l_path",
+    "back_up",
+    "look_behind"
+   ],
+   "states": 1224,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "l_path",
+    "back_up",
+    "charge"
+   ],
+   "states": 1224,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "l_path",
+    "back_up",
+    "report_status"
+   ],
+   "states": 1048,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "l_path",
+    "look_behind",
+    "charge"
+   ],
+   "states": 1120,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "l_path",
+    "look_behind",
+    "report_status"
+   ],
+   "states": 976,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "l_path",
+    "charge",
+    "report_status"
+   ],
+   "states": 976,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "patrol",
+    "hurry",
+    "back_up"
+   ],
+   "states": 720,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "patrol",
+    "hurry",
+    "look_behind"
+   ],
+   "states": 688,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "patrol",
+    "hurry",
+    "charge"
+   ],
+   "states": 688,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "patrol",
+    "hurry",
+    "report_status"
+   ],
+   "states": 588,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "patrol",
+    "back_up",
+    "look_behind"
+   ],
+   "states": 592,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "patrol",
+    "back_up",
+    "charge"
+   ],
+   "states": 592,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "patrol",
+    "back_up",
+    "report_status"
+   ],
+   "states": 492,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "patrol",
+    "look_behind",
+    "charge"
+   ],
+   "states": 560,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "patrol",
+    "look_behind",
+    "report_status"
+   ],
+   "states": 460,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "patrol",
+    "charge",
+    "report_status"
+   ],
+   "states": 460,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "hurry",
+    "back_up",
+    "look_behind"
+   ],
+   "states": 704,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "hurry",
+    "back_up",
+    "charge"
+   ],
+   "states": 704,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "hurry",
+    "back_up",
+    "report_status"
+   ],
+   "states": 608,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "hurry",
+    "look_behind",
+    "charge"
+   ],
+   "states": 672,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "hurry",
+    "look_behind",
+    "report_status"
+   ],
+   "states": 576,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "hurry",
+    "charge",
+    "report_status"
+   ],
+   "states": 576,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "back_up",
+    "look_behind",
+    "charge"
+   ],
+   "states": 576,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "back_up",
+    "look_behind",
+    "report_status"
+   ],
+   "states": 480,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "back_up",
+    "charge",
+    "report_status"
+   ],
+   "states": 480,
+   "broken": [],
+   "shortest_failure": null
+  },
+  {
+   "skills": [
+    "look_behind",
+    "charge",
+    "report_status"
+   ],
+   "states": 448,
+   "broken": [],
+   "shortest_failure": null
+  }
+ ]
+}
