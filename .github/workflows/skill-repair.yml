@@ -1,0 +1,44 @@
+on:
+  workflow_dispatch:
+    inputs:
+      pairs:
+        description: "How many skill pairs (22 = all)"
+        required: true
+        default: "2"
+        type: string
+      feedback:
+        description: "What the LLM is told after an unsafe answer"
+        required: true
+        default: "failure"
+        type: choice
+        options: [failure, verdict]
+
+permissions:
+  contents: read
+
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run the repair
+        working-directory: ten_skills
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          PAIRS: ${{ inputs.pairs }}
+          FEEDBACK: ${{ inputs.feedback }}
+        run: python llm_repair.py --pairs "$PAIRS" --feedback "$FEEDBACK"
+      - name: Show the summary
+        if: always()
+        working-directory: ten_skills
+        run: if [ -f llm_results.md ]; then cat llm_results.md >> "$GITHUB_STEP_SUMMARY"; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: llm-skill-repair-${{ inputs.feedback }}
+          path: ten_skills/llm_results.*
+          if-no-files-found: warn
