@@ -59,4 +59,4 @@ The LLM parts need a Groq key in the `GROQ_API_KEY` environment variable or a Gi
 ## Related work
 Part 1 builds on VASO, *Formally Verifiable Self-Evolving Skills for Physical AI Agents* ([arXiv 2606.05395](https://arxiv.org/abs/2606.05395)), which verifies skills one at a time and names interacting skills as future work.
 
-`ten_skills/` and `experiments/evaluate_route_llm.py` were built with help from an AI assistant (Claude).
+`ten_skills/` and `experiments/evaluate_route_llm.py` 
