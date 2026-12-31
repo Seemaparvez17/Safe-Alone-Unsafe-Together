@@ -37,4 +37,3 @@ To see if the failure itself helps, run again with `--feedback verdict`, which o
 - The skills and rules were written by hand. The LLM only chooses pause points. It doesn't write skills.
 - Both checkers follow the same reading of the model, so their agreement rules out coding slips, not modelling mistakes.
 
-Built with help from an AI assistant (Claude).
