@@ -1,3 +1,5 @@
+name: LLM skill repair (Groq)
+
 on:
   workflow_dispatch:
     inputs:

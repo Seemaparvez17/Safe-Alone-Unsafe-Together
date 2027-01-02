@@ -1,0 +1,37 @@
+name: LLM route planner (Groq)
+
+on:
+  workflow_dispatch:
+    inputs:
+      scenarios:
+        description: "Number of scenarios (up to 3 requests each)"
+        required: true
+        default: "5"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  routes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run the route planner
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          SCENARIOS: ${{ inputs.scenarios }}
+        run: python experiments/evaluate_route_llm.py --scenarios "$SCENARIOS"
+      - name: Show the summary
+        if: always()
+        run: if [ -f results/route_llm.md ]; then cat results/route_llm.md >> "$GITHUB_STEP_SUMMARY"; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: llm-route-planner
+          path: results/route_llm.*
+          if-no-files-found: warn
