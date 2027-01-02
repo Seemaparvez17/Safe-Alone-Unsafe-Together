@@ -177,12 +177,14 @@ def summarize(results):
         total = len(runs)
 
         summary[approach] = {
+            "scenarios": len(results),
+            "errors": len(results) - total,
             "runs": total,
             "completed": completed,
             "failed": total - completed,
             "completion_rate_percent": (
                 round(100 * completed / total, 2)
-                if total else 0
+                if total else None
             ),
             "average_decisions": (
                 round(
@@ -208,7 +210,7 @@ def summarize(results):
             summary[approach]["llm_agreements"] = agreements
             summary[approach]["llm_agreement_rate_percent"] = (
                 round(100 * agreements / decisions, 2)
-                if decisions else 0
+                if decisions else None
             )
 
     return summary
@@ -304,6 +306,9 @@ def main():
                 f"decisions={run_result['decisions']}, "
                 f"runtime={run_result['runtime_seconds']}s"
             )
+
+            if run_result["error"]:
+                print(f"  {name} ERROR: {run_result['error'][:500]}")
 
         results.append(row)
 

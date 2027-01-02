@@ -231,8 +231,12 @@ Example:
                 }
             ],
             "temperature": 0.2,
-            "max_completion_tokens": 512,
+            "max_completion_tokens": 1024,
         }
+
+        # gpt-oss spends completion tokens on reasoning before it answers.
+        if "gpt-oss" in self.model:
+            payload["reasoning_effort"] = "low"
 
         result = self._send_request(payload)
 
